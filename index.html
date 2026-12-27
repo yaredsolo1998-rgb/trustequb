@@ -75,4 +75,25 @@ $("approve").onclick=()=>run(()=>c.approveOrder());
 $("paid").onclick=()=>run(()=>c.markPaid());
 $("confirm").onclick=()=>run(()=>c.confirmReceived($("payer").value.trim()));
 $("close").onclick=()=>run(()=>c.closeRound());
-</script></body></html>
+</script>
+<script>
+const oldLoad=load;
+load=async function(){
+  await oldLoad();
+  const v=new ethers.Contract(c.target,["function organizer() view returns(address)","function approved(address) view returns(bool)"],c.runner);
+  const me=c.runner.address, members=[...await c.getMembers()], order=[...await c.getOrder()], r=Number(await c.round());
+  const boss=me===await v.organizer(), member=members.includes(me);
+  const active=r>0&&r<=order.length, receiver=active&&order[r-1]===me;
+  const show=(id,yes)=>$(id).style.display=yes?"":"none";
+  $("add").closest("section").style.display=boss&&!order.length?"":"none";
+  show("approve",member&&r===0&&order.length>0&&!await v.approved(me));
+  show("paid",member&&active&&!receiver);
+  show("payer",receiver);
+  show("confirm",receiver);
+  show("close",boss&&active);
+  const role=receiver?"receiving this round":active&&member?"paying this round":member?"member":"visitor";
+  say("You are "+(prof(me)?.name||me.slice(0,6))+": "+role+(boss?" (organizer)":""));
+};
+window.ethereum?.on("accountsChanged",()=>location.reload());
+</script>  
+</body></html>
