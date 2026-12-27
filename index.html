@@ -92,7 +92,7 @@ load=async function(){
   show("confirm",receiver);
   show("close",boss&&active);
   const role=receiver?"receiving this round":active&&member?"paying this round":member?"member":"visitor";
-  say("You are "+(prof(me)?.name||me.slice(0,6))+": "+role+(boss?" (organizer)":""));
+  $("info").textContent+=" You are "+(prof(me)?.name||me.slice(0,6))+": "+role+(boss?" (organizer)":"")+".";
 };
 window.ethereum?.on("accountsChanged",()=>location.reload());
 </script>  
