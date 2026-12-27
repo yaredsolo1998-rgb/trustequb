@@ -107,4 +107,14 @@ load=async function(){
     :" Round length: "+len/86400+" days. Time left: "+Math.floor(left/86400)+"d "+Math.floor(left%86400/3600)+"h.";
 };
 </script>
+<script>
+$("addr").value="0x44e524288Dc2837A3E3E836A946A143b9232F3E8";
+const sw=document.createElement("button");
+sw.textContent="Switch account";
+$("connect").after(" ",sw);
+sw.onclick=async()=>{
+  await window.ethereum.request({method:"wallet_revokePermissions",params:[{eth_accounts:{}}]});
+  location.reload();
+};
+</script>
 </body></html>
