@@ -96,4 +96,15 @@ load=async function(){
 };
 window.ethereum?.on("accountsChanged",()=>location.reload());
 </script>  
+<script>
+const prevLoad=load;
+load=async function(){
+  await prevLoad();
+  const t=new ethers.Contract(c.target,["function roundLength() view returns(uint)","function deadline() view returns(uint)"],c.runner);
+  const len=Number(await t.roundLength());
+  const left=Math.max(0,Number(await t.deadline())-Date.now()/1000);
+  $("info").textContent+=len===0?" Demo mode: no waiting time. A weekly group uses 7-day rounds."
+    :" Round length: "+len/86400+" days. Time left: "+Math.floor(left/86400)+"d "+Math.floor(left%86400/3600)+"h.";
+};
+</script>
 </body></html>
