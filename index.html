@@ -12,7 +12,24 @@ button{background:var(--a);color:var(--bg);cursor:pointer}button:disabled{opacit
 h1{color:var(--a);margin-bottom:0}meter{width:100%}li{margin:10px 0}[hidden]{display:none}
 #toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:608px;margin:auto;background:var(--card);border:2px solid var(--a);border-radius:12px;padding:12px}
 #toast a{color:var(--a)}
-</style></head><body>
+</style>
+  <style>
+body{background:radial-gradient(circle at top,#14503a,#08130e 60%) fixed;color:#e9f5ef;max-width:720px}
+h1{font-size:2.8rem;text-align:center;color:#5ee0a8;margin:16px 0 0}
+h1+p{text-align:center;font-size:1.15rem;opacity:.85}
+h2{margin:4px 0 8px;color:#f5c84b}
+section{background:#12261ccc;border:1px solid #2f5a45;border-radius:18px;padding:18px 22px;box-shadow:0 10px 30px #0006}
+input,select{background:#0c1a13;color:#e9f5ef;border-color:#2f5a45}
+button{background:linear-gradient(135deg,#5ee0a8,#2bb37c);color:#06150e;border:0;font-weight:700;padding:10px 18px}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+#switch{background:#f5c84b}
+ol{list-style:none;padding:0}
+li{background:#0c1a13;border:1px solid #2f5a45;border-radius:14px;padding:12px 16px}
+li b{font-size:1.2rem;text-transform:capitalize}
+meter{height:18px}
+#info{font-size:1.1rem;font-weight:600}
+</style>
+</head><body>
 <h1>TrustEqub</h1>
 <p>An Equb where no collector holds the money.</p>
 <section><input id="addr" value="0x44e524288Dc2837A3E3E836A946A143b9232F3E8" aria-label="Contract address">
